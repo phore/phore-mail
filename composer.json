@@ -16,7 +16,7 @@
   "require": {
     "php" : ">7.0",
     "text/template": "^2.8.5",
-    "phpmailer/phpmailer": "^v7.5"
+    "phpmailer/phpmailer": "^7.5.0"
   },
   "suggest": {
   },
