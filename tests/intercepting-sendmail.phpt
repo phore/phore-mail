@@ -18,7 +18,7 @@ Environment::setup();
 
 $template = <<<EOT
 {mail to=recipient_email name=recipient_name}
-{mail from=" 58c9d9dbca-ce7762@inbox.mailtrap.io" name="My organisation"}
+{mail from="sender@example.org" name="My organisation"}
 {subject}This is a cute subject for {=name}{/subject}
 
 {html}
@@ -45,11 +45,12 @@ $mailer->setSendMailFunction(function (PHPMailer $mail) use (&$res) {
 
 $mailer->send($template, [
     "name" => "John Doe",
-    "recipient_email"   => "58c9d9dbca-ce7762@inbox.mailtrap.io",
+    "recipient_email"   => "recipient@example.org",
     "recipient_name"    => "Some Name"
 ]);
 
 
-print_r ($res);
-
-Assert::equal(true, true);
+Assert::same(["recipient@example.org"], array_keys($res["to"]));
+Assert::same("This is a cute subject for John Doe", $res["subject"]);
+Assert::contains("<h1>Hello John Doe</h1>", $res["html"]);
+Assert::contains("Hello John Doe,", $res["text"]);
